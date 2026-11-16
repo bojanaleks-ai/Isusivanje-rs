@@ -211,7 +211,7 @@ export default function HomePage() {
           {/* Trotek machines */}
           <div id="trotek" className="mt-16">
             <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg px-5 py-3 mb-8">
-              <span className="text-white font-black uppercase tracking-widest text-sm">Trotek</span>
+              <span className="text-white font-black uppercase tracking-widest text-sm">Trotec</span>
               <span className="w-px h-4 bg-white/30" />
               <span className="text-brand-300 text-xs uppercase tracking-wider">Made in Germany</span>
             </div>

@@ -12,7 +12,7 @@ export default function Footer() {
               <span className="text-xl font-black text-cyan-400 uppercase tracking-wider">Vlage</span>
             </Link>
             <p className="text-sm text-brand-300 leading-relaxed max-w-xs mb-4">
-              Profesionalno isušivanje vlage Trotek industrijskim mašinama.
+              Profesionalno isušivanje vlage Trotec industrijskim mašinama.
               Sanacija šteta od vode i buđi širom Srbije.
             </p>
             <div className="flex flex-col gap-2 text-sm">

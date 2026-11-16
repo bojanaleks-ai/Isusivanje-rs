@@ -73,7 +73,7 @@ export default function TrotekOpremaPage() {
       <section className="bg-brand-900 border-b border-brand-800">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg px-5 py-3 mb-6">
-            <span className="text-white font-black uppercase tracking-widest text-sm">Trotek</span>
+            <span className="text-white font-black uppercase tracking-widest text-sm">Trotec</span>
             <span className="w-px h-4 bg-white/30" />
             <span className="text-brand-300 text-xs uppercase tracking-wider">Made in Germany</span>
           </div>
