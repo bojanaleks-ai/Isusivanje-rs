@@ -67,7 +67,7 @@ Glavne prednosti iznajmljivanja (rentiranja) opreme:
 
 ## Poređenje profesionalnih Trotec mašina za isušivanje vlage
 
-Za efikasno izvlačenje vlage iz zidova i podova koristimo proverene nemačke [Trotec industrijske odvlaživače](/trotek-oprema) velikog kapaciteta.
+Za efikasno izvlačenje vlage iz zidova i podova koristimo proverene nemačke [Trotec industrijske odvlaživače](/trotec-oprema) velikog kapaciteta.
 
 <div class="table-wrap">
 <table>

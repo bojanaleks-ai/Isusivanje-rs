@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Isušivači vlage',
+  alternates: { canonical: '/trotec-oprema' },
   description:
     'Profesionalna Trotec oprema kojom radimo: industrijski odvlaživači TTK 400, TTK 500 i TTK 570 ECO, turbo fan TFV 30 S, električni kalorifer TDS 20 i produžni kablovi.',
 }
@@ -66,7 +67,7 @@ const grupe: { naslov: string; opis: string; stavke: Stavka[] }[] = [
   },
 ]
 
-export default function TrotekOpremaPage() {
+export default function TrotecOpremaPage() {
   return (
     <>
       {/* Uvod */}

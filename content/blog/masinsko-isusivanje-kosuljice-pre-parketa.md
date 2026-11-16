@@ -19,7 +19,7 @@ Mnogi investitori i izvođači oslanjaju se na provetravanje i „prirodno“ su
 
 ## Kako radi profesionalno mašinsko isušivanje?
 
-Mašinsko isušivanje se radi industrijskim kondenzacionim isušivačima vazduha, kao što su proverene [Trotec mašine](/trotek-oprema), uz ventilatore za cirkulaciju vazduha. Princip je jednostavan, a veoma efikasan:
+Mašinsko isušivanje se radi industrijskim kondenzacionim isušivačima vazduha, kao što su proverene [Trotec mašine](/trotec-oprema), uz ventilatore za cirkulaciju vazduha. Princip je jednostavan, a veoma efikasan:
 
 1. **Izvlačenje vlage iz dubine:** mašine uvlače vlažan vazduh iz prostorije, kondenzuju vlagu u vodu i skupljaju je u rezervoar ili je odvode direktno u kanalizaciju.
 2. **Stalno suv vazduh u prostoriji:** zbog razlike u vlažnosti, vlaga iz dubljih slojeva košuljice i zidova stalno izlazi na površinu, odakle je mašine odmah uklanjaju.

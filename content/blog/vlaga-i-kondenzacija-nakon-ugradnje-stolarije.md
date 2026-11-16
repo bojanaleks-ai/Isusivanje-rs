@@ -48,7 +48,7 @@ Pravilna montaža prozora i odabir kvalitetnih materijala igraju ključnu ulogu 
 
 Ukoliko ste tek završili građevinske radove (malterisanje, gletovanje, postavljanje košuljice) ili ste ugradili novu stolariju u prostor sa već postojećom vlagom, prirodno provetravanje neće biti dovoljno. Zadržana građevinska vlaga može oštetiti novu stolariju, podove i zidove.
 
-U tim situacijama, upotreba profesionalnih [kondenzacionih odvlaživača vlage](/trotek-oprema) je najefikasnije rešenje. Ovi uređaji u kratkom roku izvlače desetine litara vode iz zidova i vazduha, stabilizuju mikroklimu i trajno sprečavaju pojavu buđi.
+U tim situacijama, upotreba profesionalnih [kondenzacionih odvlaživača vlage](/trotec-oprema) je najefikasnije rešenje. Ovi uređaji u kratkom roku izvlače desetine litara vode iz zidova i vazduha, stabilizuju mikroklimu i trajno sprečavaju pojavu buđi.
 
 ## Imate problem sa kondenzacijom i buđi?
 

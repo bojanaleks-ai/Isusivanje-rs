@@ -64,7 +64,7 @@ const faqSchema = {
   })),
 }
 
-const trotekMasine = [
+const trotecMasine = [
   { model: 'TTK 400', kapacitet: '80 L/dan', img: '/images/ttk400.jpg' },
   { model: 'TTK 500', kapacitet: '90 L/dan', img: '/images/ttk500.jpg' },
   { model: 'TTK 570 ECO', kapacitet: '127 L/dan', img: '/images/ttk570-ostra.jpg' },
@@ -208,8 +208,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Trotek machines */}
-          <div id="trotek" className="mt-16">
+          {/* Trotec machines */}
+          <div id="trotec" className="mt-16">
             <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg px-5 py-3 mb-8">
               <span className="text-white font-black uppercase tracking-widest text-sm">Trotec</span>
               <span className="w-px h-4 bg-white/30" />
@@ -217,7 +217,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-3 gap-4 max-w-2xl">
-              {trotekMasine.map((m) => (
+              {trotecMasine.map((m) => (
                 <div key={m.model} className="text-center">
                   <div className="bg-white/5 border border-white/10 rounded-xl p-2 mb-3 aspect-square flex items-center justify-center overflow-hidden">
                     <Image
