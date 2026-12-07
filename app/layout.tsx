@@ -8,6 +8,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://isusivanje.rs'),
+  // Svaka stranica dobija sopstveni canonical na isusivanje.rs (štiti od duplikata na *.vercel.app)
+  alternates: { canonical: './' },
   title: {
     default: 'Isusivanje.rs — Profesionalno isušivanje vlage u Srbiji',
     template: '%s | Isusivanje.rs',
