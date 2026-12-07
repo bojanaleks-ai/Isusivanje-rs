@@ -2,11 +2,20 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getSortedPostsMeta } from '@/lib/blog'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Blog — saveti o isušivanju i vlagi',
   description:
     'Stručni saveti o isušivanju vlage, sanaciji šteta od poplave, uklanjanju buđi i zaštiti vaše nekretnine.',
+  openGraph: {
+    ...ogOsnova('/blog'),
+    type: 'website',
+    title: 'Blog — saveti o isušivanju i vlagi | Isusivanje.rs',
+    description:
+      'Stručni saveti o isušivanju vlage, sanaciji šteta od poplave, uklanjanju buđi i zaštiti vaše nekretnine.',
+  },
 }
 
 export default function BlogPage() {
@@ -14,6 +23,7 @@ export default function BlogPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Blog', putanja: '/blog' }])} />
       {/* Hero */}
       <section className="bg-brand-900 text-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

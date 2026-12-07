@@ -1,11 +1,20 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Usisivač za vodu Kärcher NT 611: izvlačenje vode posle poplave, Beograd',
+  title: 'Izvlačenje vode usisivačem Kärcher NT 611, Beograd',
   description:
     'Profesionalni usisivač za vodu Kärcher NT 611 za brzo izvlačenje vode posle poplave, pucanja cevi ili prodora podzemnih voda. Beograd i cela Srbija, dolazak 24/7.',
+  openGraph: {
+    ...ogOsnova('/usisivaci-za-vodu'),
+    type: 'website',
+    title: 'Izvlačenje vode usisivačem Kärcher NT 611, Beograd | Isusivanje.rs',
+    description:
+      'Profesionalni usisivač za vodu Kärcher NT 611 za brzo izvlačenje vode posle poplave, pucanja cevi ili prodora podzemnih voda. Beograd i cela Srbija, dolazak 24/7.',
+  },
 }
 
 const kada = [
@@ -95,7 +104,8 @@ const faqSchema = {
 export default function UsisivaciZaVoduPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Usisivači za vodu', putanja: '/usisivaci-za-vodu' }])} />
+      <JsonLd data={faqSchema} />
 
       {/* Uvod */}
       <section className="bg-brand-900 border-b border-brand-800">

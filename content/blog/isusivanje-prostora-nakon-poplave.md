@@ -1,6 +1,8 @@
 ---
 title: "Kako izgleda profesionalno isušivanje prostora nakon poplave i izlivanja vode?"
 date: "2026-11-03"
+seoTitle: "Isušivanje prostora nakon poplave: kako izgleda"
+seoDescription: "Posle poplave ostaje skrivena vlaga u zidovima i košuljici. Saznajte zašto provetravanje nije dovoljno i kako izgleda mašinsko isušivanje korak po korak."
 excerpt: "Kada voda povuče, ostaje skrivena vlaga u zidovima i košuljici. Saznajte zašto provetravanje nije dovoljno i kako izgleda mašinsko isušivanje prostora nakon poplave, korak po korak."
 coverImage: "/images/blog-poplava-hala-isusivaci.jpg"
 tags: ["poplava", "izlivanje vode", "isušivanje"]

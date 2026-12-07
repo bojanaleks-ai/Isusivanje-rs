@@ -16,7 +16,7 @@ const opremaLinks: NavLink[] = [
 
 const navItems: NavItem[] = [
   { href: '/#usluge', label: 'Usluge' },
-  { href: '/trotec-oprema', label: 'Isušivači vlage' },
+  { href: '/trotec-oprema', label: 'Iznajmljivanje isušivača' },
   { label: 'Oprema', children: opremaLinks },
   { href: '/galerija', label: 'Galerija' },
   { href: '/blog', label: 'Blog' },

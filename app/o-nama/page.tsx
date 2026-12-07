@@ -1,11 +1,20 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'O nama',
   description:
     'Preko 12 godina iskustva, više od 35 Trotec industrijskih mašina i preko 1900 intervencija širom Srbije. Upoznajte tim koji rešava problem vlage.',
+  openGraph: {
+    ...ogOsnova('/o-nama'),
+    type: 'website',
+    title: 'O nama | Isusivanje.rs',
+    description:
+      'Preko 12 godina iskustva, više od 35 Trotec industrijskih mašina i preko 1900 intervencija širom Srbije. Upoznajte tim koji rešava problem vlage.',
+  },
 }
 
 const TELEFON_PRIKAZ = '062 355 345'
@@ -54,6 +63,7 @@ const zastoMi = [
 export default function ONamaPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ naziv: 'O nama', putanja: '/o-nama' }])} />
       {/* Uvod */}
       <section className="relative overflow-hidden min-h-[60vh] flex items-center">
         <Image

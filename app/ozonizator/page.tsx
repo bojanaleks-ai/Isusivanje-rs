@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Iznajmljivanje ozonizatora Trotec Airozon Beograd',
   description:
-    'Iznajmljivanje profesionalnog generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i automobil bez hemikalija.',}
+    'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',}
 
 const resava = [
   {
@@ -87,12 +89,20 @@ const faqSchema = {
     name: p.q,
     acceptedAnswer: { '@type': 'Answer', text: p.a },
   })),
+  openGraph: {
+    ...ogOsnova('/ozonizator'),
+    type: 'website',
+    title: 'Iznajmljivanje ozonizatora Trotec Airozon Beograd | Isusivanje.rs',
+    description:
+      'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',
+  },
 }
 
 export default function OzonizatorPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Ozonizator', putanja: '/ozonizator' }])} />
+      <JsonLd data={faqSchema} />
 
       {/* Uvod */}
       <section className="bg-brand-900 border-b border-brand-800">

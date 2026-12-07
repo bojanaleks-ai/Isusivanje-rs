@@ -1,6 +1,8 @@
 ---
 title: "Kako se radi efikasno izvlačenje vlage iz zidova: Kompletan vodič"
 date: "2026-11-07"
+seoTitle: "Izvlačenje vlage iz zidova: kompletan vodič"
+seoDescription: "Tamne mrlje, ljuštenje gleta ili crna buđ? Saznajte zašto nastaje vlaga u zidovima, kako je prepoznati i koje metode trajno isušuju zid."
 excerpt: "Tamne mrlje, ljuštenje gleta ili crna buđ znak su da je vreme za profesionalno izvlačenje vlage iz zidova. Saznajte zašto nastaje vlaga, kako je prepoznati i koje su najefikasnije metode za trajno isušivanje."
 coverImage: "/images/usluga-zidovi-vlaga.jpg"
 tags: ["vlaga", "zidovi", "isušivanje"]

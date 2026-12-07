@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import UslugeKarusel from '@/components/UslugeKarusel'
+import JsonLd from '@/components/JsonLd'
+import { TELEFON, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Isušivanje vlage Beograd | Iznajmljivanje isušivača Trotec 24/7' },
+  title: { absolute: 'Iznajmljivanje isušivača vlage Beograd i Srbija | Trotec 24/7' },
   description:
-    'Profesionalno isušivanje stanova, zidova i podruma posle poplave ili curenja vode. Iznajmljivanje isušivača vlage Trotec u Beogradu i Srbiji, dolazak 24/7, besplatna procena.',
+    'Iznajmljivanje Trotec isušivača vlage u Beogradu i celoj Srbiji, plus isušivanje stanova i podruma posle poplave i curenja vode. Pozovite 062 355 345, dostupni 24/7.',
+  openGraph: {
+    ...ogOsnova('/'),
+    type: 'website',
+    title: 'Iznajmljivanje isušivača vlage Beograd i Srbija | Isusivanje.rs',
+    description:
+      'Industrijski Trotec odvlaživači za iznajmljivanje i isušivanje posle poplave, u Beogradu i celoj Srbiji. Dostupni 24/7.',
+  },
 }
 
 const uslugeSeo = [
@@ -36,6 +44,10 @@ const koraci = [
 ]
 
 const pitanja = [
+  {
+    q: 'Koje isušivače vlage iznajmljujete?',
+    a: 'Iznajmljujemo industrijske Trotec odvlaživače TTK 400 (80 L/dan), TTK 500 (90 L/dan) i TTK 570 ECO (127 L/dan), uz turbo ventilator, električni kalorifer i produžne kablove.',
+  },
   {
     q: 'Koliko traje isušivanje stana posle poplave?',
     a: 'Najčešće od 5 do 14 dana. Zavisi od količine vode, materijala zidova i toga koliko je brzo isušivanje počelo.',
@@ -176,7 +188,7 @@ export default function HomePage() {
             {/* Left: Text */}
             <div>
               <p className="text-cyan-400 text-sm font-bold uppercase tracking-widest mb-4">
-                Profesionalni servis za isušivanje
+                Iznajmljivanje isušivača vlage i servis za isušivanje
               </p>
               <h1 className="text-[clamp(1.75rem,10vw,3rem)] sm:text-6xl lg:text-7xl font-black leading-none mb-4">
                 <span className="block text-white">PROFESIONALNO</span>
@@ -188,7 +200,8 @@ export default function HomePage() {
               </p>
               <div className="flex flex-col items-start sm:flex-row gap-4">
                 <a
-                  href="tel:+38162355345"
+                  href={TELEFON.href}
+                  data-track="hero"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-black text-lg font-black uppercase tracking-wider rounded-md transition-colors shadow-lg"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -234,18 +247,19 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 inline-block bg-white text-black text-xs font-black uppercase tracking-widest px-6 py-2 rounded-sm">
-              Naše profesionalne industrijske Trotec mašine
-            </div>
+            {/* Običan <a>: <Link> u serverskoj komponenti povlači ~9 kB gzip JS na početnu */}
+            <a
+              href="/trotec-oprema"
+              className="mt-6 inline-block bg-white hover:bg-brand-100 text-black text-xs font-black uppercase tracking-widest px-6 py-2 rounded-sm transition-colors"
+            >
+              Mašine za iznajmljivanje: modeli i kapaciteti →
+            </a>
           </div>
         </div>
       </section>
 
       <section className="bg-brand-900 py-16 border-b border-brand-800">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <JsonLd data={faqSchema} />
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-brand-300 leading-relaxed">
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-5">
             Isušivanje vlage i iznajmljivanje isušivača u Beogradu i celoj Srbiji

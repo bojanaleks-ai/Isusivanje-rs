@@ -2,10 +2,19 @@ import type { Metadata } from 'next'
 import fs from 'fs'
 import path from 'path'
 import GalerijaMreza from '@/components/GalerijaMreza'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Galerija',
   description: 'Galerija slika: isušivanje vlage, Trotec isušivači i termalni snimci vlage.',
+  openGraph: {
+    ...ogOsnova('/galerija'),
+    type: 'website',
+    title: 'Galerija | Isusivanje.rs',
+    description:
+      'Galerija slika: isušivanje vlage, Trotec isušivači i termalni snimci vlage.',
+  },
 }
 
 // Sve slike iz public/images/galerija se same prikazuju.
@@ -23,6 +32,8 @@ export default function GalerijaPage() {
   const slike = ucitajSlike()
 
   return (
+    <>
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Galerija', putanja: '/galerija' }])} />
     <section className="bg-brand-900 py-12 min-h-[70vh]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl sm:text-4xl font-black text-white">Galerija</h1>
@@ -30,5 +41,6 @@ export default function GalerijaPage() {
         <GalerijaMreza slike={slike} />
       </div>
     </section>
+    </>
   )
 }

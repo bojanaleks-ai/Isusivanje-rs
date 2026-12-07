@@ -11,6 +11,9 @@ export interface PostMeta {
   title: string
   date: string
   excerpt: string
+  /** Kraći <title> i meta description (Google seče naslove posle ~60 znakova); H1 ostaje pun naslov. */
+  seoTitle?: string
+  seoDescription?: string
   coverImage?: string
   tags?: string[]
 }
@@ -33,6 +36,8 @@ export function getSortedPostsMeta(): PostMeta[] {
         title: data.title as string,
         date: data.date as string,
         excerpt: data.excerpt as string,
+        seoTitle: data.seoTitle as string | undefined,
+        seoDescription: data.seoDescription as string | undefined,
         coverImage: data.coverImage as string | undefined,
         tags: data.tags as string[] | undefined,
       }
@@ -54,6 +59,8 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     title: data.title as string,
     date: data.date as string,
     excerpt: data.excerpt as string,
+    seoTitle: data.seoTitle as string | undefined,
+    seoDescription: data.seoDescription as string | undefined,
     coverImage: data.coverImage as string | undefined,
     tags: data.tags as string[] | undefined,
     content: contentHtml,

@@ -1,0 +1,36 @@
+# Isusivanje.rs
+
+> Isusivanje.rs iznajmljuje profesionalne Trotec isušivače vlage (industrijske odvlaživače vazduha) i radi isušivanje stanova, kuća, podruma i poslovnih prostora posle poplave, curenja vode i kod vlage u zidovima. Sedište je u Beogradu, a radi se u celoj Srbiji.
+
+## Šta nudimo
+
+- Iznajmljivanje industrijskih odvlaživača Trotec: TTK 400 (80 L/dan), TTK 500 (90 L/dan), TTK 570 ECO (127 L/dan)
+- Prateća oprema: turbo ventilator Trotec TFV 30 S, električni kalorifer TDS 20, produžni kablovi
+- Isušivanje prostora posle poplave i pucanja cevi, isušivanje zidova, podruma i garaža, košuljice i estriha pre parketa
+- Iznajmljivanje ozonizatora Trotec Airozon (uklanjanje mirisa i dezinfekcija prostora bez hemikalija)
+- Izvlačenje vode usisivačem Kärcher NT 611 posle poplave i pucanja cevi
+- Pregled termalnom kamerom: pronalaženje skrivene vlage i curenja cevi bez razbijanja zidova
+- Cena najma zavisi od modela, broja mašina i trajanja; tačna ponuda se dobija telefonom
+
+## Ključne stranice
+
+- [Početna](https://isusivanje.rs/): pregled usluga i najma
+- [Iznajmljivanje isušivača vlage Trotec](https://isusivanje.rs/trotec-oprema): modeli, kapaciteti i oprema
+- [Termalne kamere](https://isusivanje.rs/termalne-kamere)
+- [Ozonizator](https://isusivanje.rs/ozonizator)
+- [Usisivači za vodu](https://isusivanje.rs/usisivaci-za-vodu)
+- [Blog: saveti o vlazi i isušivanju](https://isusivanje.rs/blog)
+- [O nama](https://isusivanje.rs/o-nama)
+- [Kontakt](https://isusivanje.rs/kontakt)
+
+## Kontakt
+
+- Telefon: 062 355 345 (0–24h, svih 7 dana)
+- E-mail: isusivanje.rs@gmail.com
+- Područje rada: Beograd i cela Srbija
+
+## Tehnički detalji
+
+- Jezik: srpski (latinica)
+- Tržište: Srbija
+- Sitemap: https://isusivanje.rs/sitemap.xml

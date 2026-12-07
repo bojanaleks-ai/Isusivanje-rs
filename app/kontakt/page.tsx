@@ -1,9 +1,18 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Kontakt — Isusivanje.rs',
+  title: 'Kontakt: pozovite 0–24h',
   description:
     'Kontaktirajte nas za profesionalno isušivanje vlage. Dostupni 0–24h. Pozovite ili pišite — brzo odgovaramo.',
+  openGraph: {
+    ...ogOsnova('/kontakt'),
+    type: 'website',
+    title: 'Kontakt: pozovite 0–24h | Isusivanje.rs',
+    description:
+      'Kontaktirajte nas za profesionalno isušivanje vlage. Dostupni 0–24h. Pozovite ili pišite — brzo odgovaramo.',
+  },
 }
 
 const kontaktInfo = [
@@ -59,6 +68,7 @@ const faq = [
 export default function KontaktPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Kontakt', putanja: '/kontakt' }])} />
       {/* Hero */}
       <section className="bg-brand-900 text-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

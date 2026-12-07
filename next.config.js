@@ -1,5 +1,38 @@
 /** @type {import('next').NextConfig} */
+// Bezbednosni headeri. Content-Security-Policy je namerno izostavljen: GTM i
+// Next inline skripte traže 'unsafe-inline', a bez izveštaja o blokadama
+// (na bebisiterka.rs je to bio /api/csp-report) loša politika tiho ruši
+// funkcije. Uvodi se tek kad se doda izveštavanje, prvo u Report-Only režimu.
+const securityHeaders = [
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+]
+
 const nextConfig = {
+  poweredByHeader: false,
+  images: {
+    // AVIF/WebP varijante se prave jednom i čuvaju 31 dan (podrazumevano samo 60 s,
+    // pa se slike ponovo optimizuju i troše kvotu i vreme).
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
+  async headers() {
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Statične slike iz /public nemaju hash u imenu: dan keša + tiha provera
+      // do nedelju dana, da zamena fajla ne ostane godinu dana nevidljiva.
+      {
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/og-default.jpg',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+    ]
+  },
   async redirects() {
     return [
       // Stara adresa sa pogrešnim nazivom brenda → trajno preusmerenje (301/308)

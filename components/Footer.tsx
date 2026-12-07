@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import PodesavanjeKolacica from '@/components/PodesavanjeKolacica'
+import { EMAIL, TELEFON } from '@/lib/site'
 
 export default function Footer() {
   return (
@@ -16,14 +18,14 @@ export default function Footer() {
               Sanacija šteta od vode i buđi širom Srbije.
             </p>
             <div className="flex flex-col gap-2 text-sm">
-              <a href="tel:+38162355345" className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={TELEFON.href} className="flex items-center gap-2 hover:text-white transition-colors">
                 <svg className="w-4 h-4 text-accent-400" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                 </svg>
-                062 355 345
+                {TELEFON.prikaz}
               </a>
-              <a href="mailto:isusivanje.rs@gmail.com" className="hover:text-white transition-colors">
-                ✉️ isusivanje.rs@gmail.com
+              <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
+                ✉️ {EMAIL}
               </a>
               <span>📍 Savski venac, Beograd, Srbija</span>
             </div>
@@ -36,7 +38,7 @@ export default function Footer() {
               {[
                 { href: '/', label: 'Početna' },
                 { href: '/o-nama', label: 'O nama' },
-                { href: '/trotec-oprema', label: 'Isušivači vlage' },
+                { href: '/trotec-oprema', label: 'Iznajmljivanje isušivača' },
                 { href: '/#usluge', label: 'Naše usluge' },
                 { href: '/termalne-kamere', label: 'Termalne kamere' },
                 { href: '/ozonizator', label: 'Ozonizator' },
@@ -69,7 +71,12 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-brand-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-400">
           <p>© {new Date().getFullYear()} Isušivanje.rs — Sva prava zadržana.</p>
-          <p>Profesionalno isušivanje vlage širom Srbije</p>
+          <div className="flex items-center gap-4">
+            <Link href="/politika-privatnosti" className="hover:text-white transition-colors">
+              Politika privatnosti
+            </Link>
+            <PodesavanjeKolacica className="hover:text-white transition-colors" />
+          </div>
         </div>
       </div>
     </footer>

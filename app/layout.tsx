@@ -1,13 +1,24 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import Merenje from '@/components/Merenje'
+import { EMAIL, NAZIV, OG_SLIKA, ORG_ID, SITE_URL, TELEFON, WEBSITE_ID } from '@/lib/site'
+import { GTM_ID } from '@/lib/gtm'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+// `latin-ext` je obavezan: č, ć, š, ž, đ nisu u `latin` podskupu, pa bi se
+// crtali sistemskim fontom (drugačiji oblik slova i pomeranje rasporeda).
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://isusivanje.rs'),
+  metadataBase: new URL(SITE_URL),
   // Svaka stranica dobija sopstveni canonical na isusivanje.rs (štiti od duplikata na *.vercel.app)
   alternates: { canonical: './' },
   title: {
@@ -30,26 +41,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'sr_RS',
-    url: 'https://isusivanje.rs',
-    siteName: 'Isusivanje.rs',
+    siteName: NAZIV,
     title: 'Isusivanje.rs — Profesionalno isušivanje vlage u Srbiji',
     description:
       'Profesionalno isušivanje vlage, sanacija šteta od vode i buđi širom Srbije. Brza reakcija 0–24h.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Isusivanje.rs — Profesionalno isušivanje vlage',
-      },
-    ],
+    images: OG_SLIKA,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Isusivanje.rs — Profesionalno isušivanje vlage u Srbiji',
     description: 'Profesionalno isušivanje vlage, sanacija šteta od vode i buđi širom Srbije.',
-    images: ['/og-image.jpg'],
+    images: OG_SLIKA.map((i) => i.url),
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -63,41 +69,84 @@ export const metadata: Metadata = {
   },
 }
 
-const localBusinessSchema = {
+// Strukturisani podaci o firmi. Samo činjenice koje su na sajtu: bez izmišljenog
+// `priceRange`, ocena ni adrese ulice (na bebisiterka.rs je izmišljena cena u
+// JSON-LD bila P0 nalaz audita). Nova činjenica ide prvo na sajt, pa u schema.
+const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Isusivanje.rs',
-  description: 'Profesionalno isušivanje vlage i sanacija šteta od vode širom Srbije.',
-  url: 'https://isusivanje.rs',
-  telephone: '+38162355345',
-  email: 'isusivanje.rs@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'RS',
-    addressRegion: 'Srbija',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Srbija',
-  },
-  openingHours: 'Mo-Su 00:00-24:00',
-  priceRange: '$$',
-  serviceType: 'Isušivanje vlage i sanacija šteta od vode',
+  '@graph': [
+    {
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': ORG_ID,
+      name: NAZIV,
+      description:
+        'Iznajmljivanje profesionalnih Trotec isušivača vlage i usluga isušivanja prostora u Beogradu i širom Srbije.',
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
+      image: OG_SLIKA[0].url,
+      telephone: TELEFON.e164,
+      email: EMAIL,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Beograd',
+        addressCountry: 'RS',
+      },
+      areaServed: { '@type': 'Country', name: 'Srbija' },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+      knowsAbout: [
+        'iznajmljivanje isušivača vlage',
+        'industrijski odvlaživači vazduha',
+        'isušivanje posle poplave',
+        'isušivanje zidova i podruma',
+        'isušivanje košuljice i estriha',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: NAZIV,
+      inLanguage: 'sr-Latn',
+      publisher: { '@id': ORG_ID },
+    },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="sr">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
+        <JsonLd data={organizationSchema} />
       </head>
       <body className={`${inter.variable} font-sans`}>
+        {/* Google Consent Mode v2: sve odbijeno dok posetilac ne prihvati.
+            Postoji samo kad je podešen GTM (NEXT_PUBLIC_GTM_ID); bez njega
+            sajt ne postavlja nikakve kolačiće ni skripte trećih strana. */}
+        {GTM_ID && (
+          <Script id="consent-default" strategy="beforeInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500
+              });
+              window.gtag = gtag;
+            `}
+          </Script>
+        )}
         <Header />
         <main>{children}</main>
         <Footer />
+        <Merenje />
       </body>
     </html>
   )

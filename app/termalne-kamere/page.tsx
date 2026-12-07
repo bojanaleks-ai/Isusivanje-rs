@@ -1,11 +1,20 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Termalne kamere',
   description:
     'Pregled termalnom (termovizijskom) kamerom: pronalazimo skrivenu vlagu, curenje cevi i hladne mostove bez razbijanja zidova i podova.',
+  openGraph: {
+    ...ogOsnova('/termalne-kamere'),
+    type: 'website',
+    title: 'Termalne kamere | Isusivanje.rs',
+    description:
+      'Pregled termalnom (termovizijskom) kamerom: pronalazimo skrivenu vlagu, curenje cevi i hladne mostove bez razbijanja zidova i podova.',
+  },
 }
 
 const sta = [
@@ -121,6 +130,7 @@ const prednosti = [
 export default function TermalneKamerePage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ naziv: 'Termalne kamere', putanja: '/termalne-kamere' }])} />
       {/* Uvod */}
       <section className="bg-brand-900 border-b border-brand-800">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
