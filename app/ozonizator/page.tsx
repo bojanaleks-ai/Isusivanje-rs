@@ -7,7 +7,15 @@ import { breadcrumbSchema, ogOsnova } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Iznajmljivanje ozonizatora Trotec Airozon Beograd',
   description:
-    'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',}
+    'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',
+  openGraph: {
+    ...ogOsnova('/ozonizator'),
+    type: 'website',
+    title: 'Iznajmljivanje ozonizatora Trotec Airozon Beograd | Isusivanje.rs',
+    description:
+      'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',
+  },
+}
 
 const resava = [
   {
@@ -89,13 +97,6 @@ const faqSchema = {
     name: p.q,
     acceptedAnswer: { '@type': 'Answer', text: p.a },
   })),
-  openGraph: {
-    ...ogOsnova('/ozonizator'),
-    type: 'website',
-    title: 'Iznajmljivanje ozonizatora Trotec Airozon Beograd | Isusivanje.rs',
-    description:
-      'Iznajmljivanje generatora ozona Trotec Airozon u Beogradu i Srbiji. Uklanja miris dima, vlage, buđi i ljubimaca, dezinfikuje stan, lokal i auto bez hemikalija.',
-  },
 }
 
 export default function OzonizatorPage() {
